@@ -51,3 +51,16 @@ The application uses a simple data model with meaningful identifiers:
    - Grade level
 
 All data is stored in memory, which means data will be reset when the server restarts.
+
+## Backend tests
+
+From the repository root, install the development dependencies and run the suite:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/
+```
+
+Tests use FastAPI's in-process `TestClient`; no running server or external database
+is needed. Each test receives isolated activity data, and the original in-memory
+data is restored afterward. JavaScript tests are separate from this Python suite.
